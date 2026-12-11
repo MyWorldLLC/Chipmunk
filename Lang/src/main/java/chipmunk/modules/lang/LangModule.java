@@ -34,7 +34,15 @@ public class LangModule implements NativeModule {
 
     public static final String MODULE_NAME = "chipmunk.lang";
 
-    @AllowChipmunkLinkage
+    private static final Map<Class<?>, String> builtinTypes = java.util.Map.of(
+            CModule.class, "module",
+            CClass.class, "class",
+            CList.class, "list",
+            CMap.class, "map",
+            String.class, "string"
+    );
+
+    /*@AllowChipmunkLinkage
     public final String Boolean = "Boolean";
 
     @AllowChipmunkLinkage
@@ -44,7 +52,7 @@ public class LangModule implements NativeModule {
     public final String List = "List";
 
     @AllowChipmunkLinkage
-    public final String Map = "Map";
+    public final String Map = "Map";*/
 
     @AllowChipmunkLinkage
     public void unimplementedMethod() throws UnimplementedMethodException {
@@ -55,6 +63,40 @@ public class LangModule implements NativeModule {
     public void sleep(double millis){
         var script = ChipmunkScript.getCurrentScript();
         script.getHazelVM().sleep((long) millis);
+    }
+
+    @AllowChipmunkLinkage
+    public String typeOf(Object o){
+        if(o == null){
+            return "null";
+        }else if(o instanceof Double){
+            return "number";
+        }else{
+            if(o instanceof CObject obj){
+                var script = ChipmunkScript.getCurrentScript();
+                return ((CClass) script.getHazelVM().toHostValue(obj.classPtr())).qualifiedName();
+            }else{
+                var lookup = builtinTypes.get(o.getClass());
+                if(lookup != null){
+                    return lookup;
+                }else{
+                    return o.getClass().getName();
+                }
+            }
+        }
+    }
+
+    @AllowChipmunkLinkage
+    public boolean isHostObject(Object o){
+        return switch(o){
+            case null -> false;
+            case Double d -> false;
+            case String s -> false;
+            case CList l -> false;
+            case CMap m -> false;
+            case CObject obj -> false;
+            default -> true;
+        };
     }
 
     @Override

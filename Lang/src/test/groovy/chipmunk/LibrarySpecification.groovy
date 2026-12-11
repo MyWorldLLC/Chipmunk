@@ -30,4 +30,20 @@ class LibrarySpecification extends ChipmunkSpecification {
         result == 16
     }
 
+    def "Run TypeOf.chp"(){
+        when:
+        def result = compileAndRun("TypeOf.chp", true)
+
+        then:
+        result == 1
+    }
+
+    def "Run IsHostObject.chp"(){
+        when:
+        def result = compileAndRun("IsHostObject.chp", true)
+
+        then:
+        result == 1
+    }
+
 }

@@ -54,6 +54,10 @@ public class CClass extends NamedHostObject implements GCCollectable {
         this.module = module;
     }
 
+    public String qualifiedName(){
+        return module.name() + "." + name;
+    }
+
     public double[] sharedFields() {
         return sharedFields;
     }
@@ -160,7 +164,7 @@ public class CClass extends NamedHostObject implements GCCollectable {
 
     @Override
     public String toString(){
-        return "CClass[" + name + "]";
+        return "CClass[" + qualifiedName() + "]";
     }
 
     @Override
