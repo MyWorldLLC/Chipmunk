@@ -42,17 +42,12 @@ public class LangModule implements NativeModule {
             String.class, "string"
     );
 
+    // These are needed to support number-to-Boolean/String casting
     @AllowChipmunkLinkage
     public final String Boolean = "Boolean";
 
     @AllowChipmunkLinkage
     public final String String = "String";
-
-    @AllowChipmunkLinkage
-    public final String List = "List";
-
-    @AllowChipmunkLinkage
-    public final String Map = "Map";
 
     @AllowChipmunkLinkage
     public void unimplementedMethod() throws UnimplementedMethodException {
