@@ -42,7 +42,7 @@ public class LangModule implements NativeModule {
             String.class, "string"
     );
 
-    /*@AllowChipmunkLinkage
+    @AllowChipmunkLinkage
     public final String Boolean = "Boolean";
 
     @AllowChipmunkLinkage
@@ -52,7 +52,7 @@ public class LangModule implements NativeModule {
     public final String List = "List";
 
     @AllowChipmunkLinkage
-    public final String Map = "Map";*/
+    public final String Map = "Map";
 
     @AllowChipmunkLinkage
     public void unimplementedMethod() throws UnimplementedMethodException {
