@@ -26,12 +26,11 @@ import chipmunk.compiler.ChipmunkSource;
 import chipmunk.compiler.Compilation;
 import chipmunk.compiler.CompileChipmunk;
 import chipmunk.modules.lang.LangModule;
+import chipmunk.modules.math.MathModule;
 import chipmunk.vm.hazel.EntryPoint;
-import chipmunk.vm.hazel.HazelVM;
 import chipmunk.vm.hazel.Limits;
 import chipmunk.vm.invoke.LinkingPolicy;
 import chipmunk.vm.invoke.SecurityMode;
-import chipmunk.vm.locators.ResourceModuleLocator;
 
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -79,6 +78,7 @@ public class ChipmunkVM {
 
 		rootLoader = new ModuleLoader();
 		rootLoader.registerNativeFactory(LangModule.MODULE_NAME, LangModule::new);
+		rootLoader.registerNativeFactory(MathModule.MODULE_NAME, MathModule::new);
 		rootLoader.addToLoaded(Arrays.asList(ChipmunkCompiler.compileAll(libModuleSource("chipmunk.task"))));
 
 		defaultLimits = new Limits();

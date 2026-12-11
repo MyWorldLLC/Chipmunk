@@ -17,44 +17,40 @@
 # along with Chipmunk.  If not, see <https://www.gnu.org/licenses/>.
 module chipmunk.assert
 
-class AssertFailedException {
-    trait exception = Exception()
-}
-
 def assert(value){
     if(!value){
-        throw AssertFailedException()
+        throw 'value is not true'
     }
 }
 
 def assertFalse(value){
     if(value){
-        throw AssertFailedException()
+        throw 'value is not false'
     }
 }
 
 def assertNull(value){
-    if(value != null){
-        throw AssertFailedException()
+    if(value == null){
+        throw 'value is not null'
     }
 }
 
 def assertNotNull(value){
-    if(value == null){
-        throw AssertFailedException()
+    if(value != null){
+        throw 'value is null'
     }
 }
 
-def assertEmpty(collectionValue){
-    assertNotNull(collectionValue)
-    if(collectionValue.size() != 0){
-        throw AssertFailedException()
+def assertEmpty(collection){
+    assertNotNull(collection)
+    if(collection.size() != 0){
+        throw 'value is not empty: size ' + collection.size()
     }
 }
 
-def assertNotEmpty(collectionValue){
-    assertNotNull(collectionValue)
-    if(collectionValue.size() == 0){
-        throw AssertFailedException()
+def assertNotEmpty(collection){
+    assertNotNull(collection)
+    if(collection.size() == 0){
+        throw 'value is empty'
     }
 }

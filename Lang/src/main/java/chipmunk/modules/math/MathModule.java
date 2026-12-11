@@ -26,134 +26,118 @@ import chipmunk.vm.invoke.AllowChipmunkLinkage;
 @AllowChipmunkLinkage
 public class MathModule implements ChipmunkModule {
 
-    public static final String MATH_MODULE_NAME = "chipmunk.math";
+    public static final String MODULE_NAME = "chipmunk.math";
 
     public static final double PI = java.lang.Math.PI;
     public static final double E = java.lang.Math.E;
 
-    public Float abs(Float value){
+    public double abs(double value){
         return java.lang.Math.abs(value);
     }
-
-    public Integer abs(Integer value){
-        return java.lang.Math.abs(value);
+    
+    public double acos(double value){
+        return java.lang.Math.acos(value);
     }
 
-    public Float acos(Float value){
-        return (float) java.lang.Math.acos(value);
+    public double asin(double value){
+        return java.lang.Math.asin(value);
     }
 
-    public Integer addExact(Integer a, Integer b){
-        return java.lang.Math.addExact(a, b);
+    public double atan(double value){
+        return java.lang.Math.atan(value);
     }
 
-    public Float asin(Float value){
-        return (float) java.lang.Math.asin(value);
+    public double atan2(double a, double b){
+        return java.lang.Math.atan2(a, b);
     }
 
-    public Float atan(Float value){
-        return (float) java.lang.Math.atan(value);
+    public double cbrt(double value){
+        return java.lang.Math.cbrt(value);
     }
 
-    public Float atan2(Float a, Float b){
-        return (float) java.lang.Math.atan2(a, b);
+    public double ceil(double value){
+        return java.lang.Math.ceil(value);
     }
 
-    public Float cbrt(Float value){
-        return (float) java.lang.Math.cbrt(value);
+    public double cos(double value){
+        return java.lang.Math.cos(value);
     }
 
-    public Float ceil(Float value){
-        return (float) java.lang.Math.ceil(value);
+    public double cosh(double value){
+        return java.lang.Math.cosh(value);
     }
 
-    public Float cos(Float value){
-        return (float) java.lang.Math.cos(value);
+    public double exp(double value){
+        return java.lang.Math.exp(value);
     }
 
-    public Float cosh(Float value){
-        return (float) java.lang.Math.cosh(value);
+    public double floor(double value){
+        return java.lang.Math.floor(value);
     }
 
-    public Float exp(Float value){
-        return (float) java.lang.Math.exp(value);
+    public double log(double value){
+        return java.lang.Math.log(value);
     }
 
-    public Float floor(Float value){
-        return (float) java.lang.Math.floor(value);
+    public double log10(double value){
+        return java.lang.Math.log10(value);
     }
 
-    public Float log(Float value){
-        return (float) java.lang.Math.log(value);
-    }
-
-    public Float log10(Float value){
-        return (float) java.lang.Math.log10(value);
-    }
-
-    public Float max(Float a, Float b){
+    public double max(double a, double b){
         return java.lang.Math.max(a, b);
     }
 
-    public Integer max(Integer a, Integer b){
-        return java.lang.Math.max(a, b);
-    }
-
-    public Float min(Float a, Float b){
+    public double min(double a, double b){
         return java.lang.Math.min(a, b);
     }
 
-    public Integer min(Integer a, Integer b){
-        return java.lang.Math.min(a, b);
+    public double pow(double base, double exp){
+        return java.lang.Math.pow(base, exp);
     }
 
-    public Float pow(Float base, Float exp){
-        return (float) java.lang.Math.pow(base, exp);
+    public double random(){
+        return java.lang.Math.random();
     }
 
-    public Float random(){
-        return (float) java.lang.Math.random();
-    }
-
-    public Integer round(Float value){
+    public double round(double value){
         return java.lang.Math.round(value);
     }
 
-    public Float signum(Float value){
+    public double signum(double value){
         return java.lang.Math.signum(value);
     }
 
-    public Float sin(Float value){
-        return (float) java.lang.Math.sin(value);
+    public double sin(double value){
+        return java.lang.Math.sin(value);
     }
 
-    public Float sinh(Float value){
-        return (float) java.lang.Math.sinh(value);
+    public double sinh(double value){
+        return java.lang.Math.sinh(value);
     }
 
-    public Float sqrt(Float value){
-        return (float) java.lang.Math.sqrt(value);
+    public double sqrt(double value){
+        return java.lang.Math.sqrt(value);
     }
 
-    public Float tan(Float value){
-        return (float) java.lang.Math.tan(value);
+    public double tan(double value){
+        return java.lang.Math.tan(value);
     }
 
-    public Float tanh(Float value){
-        return (float) java.lang.Math.tanh(value);
+    public double tanh(double value){
+        return java.lang.Math.tanh(value);
     }
 
-    public Float degrees(Float rad){
-        return (float) java.lang.Math.toDegrees(rad);
+    public double degrees(double rad){
+        return java.lang.Math.toDegrees(rad);
     }
 
-    public Float radians(Float deg){
-        return (float) java.lang.Math.toRadians(deg);
+    public double radians(double deg){
+        return java.lang.Math.toRadians(deg);
     }
 
     @Override
     public String getName(){
-        return MATH_MODULE_NAME;
+        return MODULE_NAME;
     }
 
 }

@@ -41,7 +41,6 @@ import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
 
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -81,7 +80,7 @@ public class Run implements Callable<Integer> {
                 ));
         loader.registerNativeFactory(JvmImportModule.IMPORT_MODULE_NAME, JvmImportModule::new);
         loader.registerNativeFactory(BufferModule.BUFFER_MODULE_NAME, BufferModule::new);
-        loader.registerNativeFactory(MathModule.MATH_MODULE_NAME, MathModule::new);
+        loader.registerNativeFactory(MathModule.MODULE_NAME, MathModule::new);
     }
 
 
