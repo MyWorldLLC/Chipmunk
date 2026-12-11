@@ -47,7 +47,6 @@ public enum NodeType {
     TRY_CATCH(),
     TRY(SymbolTable.Scope.LOCAL),
     CATCH(SymbolTable.Scope.LOCAL),
-    FINALLY(SymbolTable.Scope.LOCAL),
     WHILE(SymbolTable.Scope.LOCAL),
     FOR(SymbolTable.Scope.LOCAL);
 

@@ -84,21 +84,6 @@ public class TryCatchVisitor implements AstVisitor {
 			
 			codegen.getAssembler().setLabelTarget(catchLabels.getEndLabel());
 
-		}else if(node.getNodeType() == NodeType.FINALLY) {
-			TryCatchLabels tryCatch = codegen.peekClosestTryCatch();
-			FinallyBlock finallyLabels = new FinallyBlock(codegen.getAssembler().nextLabelName(), codegen.getAssembler().nextLabelName());
-			tryCatch.getCatchBlocks().add(finallyLabels);
-
-			setSuccessTarget(tryCatch);
-
-			codegen.getAssembler().setLabelTarget(finallyLabels.getStartLabel());
-			
-			// Assemble finally body
-			codegen.enterScope((node).getSymbolTable());
-			node.visitChildren(codegen);
-			codegen.exitScope();
-			
-			codegen.getAssembler().setLabelTarget(finallyLabels.getEndLabel());
 		}
 
 	}

@@ -31,6 +31,7 @@ import chipmunk.vm.hazel.HazelVM;
 import chipmunk.vm.hazel.Limits;
 import chipmunk.vm.invoke.LinkingPolicy;
 import chipmunk.vm.invoke.SecurityMode;
+import chipmunk.vm.locators.ResourceModuleLocator;
 
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -62,6 +63,11 @@ public class ChipmunkVM {
 						.unstarted(task)));
 	}
 
+	protected ChipmunkSource libModuleSource(String module){
+		var file = "/chipmunk/modules/" + module + ".chp";
+		return new ChipmunkSource(getClass().getResourceAsStream(file), file);
+	}
+
 	public ChipmunkVM(SecurityMode securityMode, int threadCount, ExecutorService threads) {
 
 		defaultLinkPolicy = new LinkingPolicy(securityMode);
@@ -73,6 +79,7 @@ public class ChipmunkVM {
 
 		rootLoader = new ModuleLoader();
 		rootLoader.registerNativeFactory(LangModule.MODULE_NAME, LangModule::new);
+		rootLoader.addToLoaded(Arrays.asList(ChipmunkCompiler.compileAll(libModuleSource("chipmunk.task"))));
 
 		defaultLimits = new Limits();
 

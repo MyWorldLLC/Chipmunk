@@ -104,7 +104,6 @@ public enum TokenType {
     RETURN("return", true),
     TRY("try", true),
     CATCH("catch", true),
-    FINALLY("finally", true),
     THROW("throw", true),
     DEF("def", true),
     VAR("var", true),

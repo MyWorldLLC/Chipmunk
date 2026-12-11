@@ -26,6 +26,7 @@ import chipmunk.runtime.*;
 import chipmunk.vm.HeapOverflowError;
 import chipmunk.vm.ModuleLoader;
 import chipmunk.vm.Uncatchable;
+import chipmunk.vm.hazel.instructions.Goto;
 import chipmunk.vm.hazel.invoke.Linker;
 import chipmunk.vm.invoke.AllowChipmunkLinkage;
 
@@ -698,15 +699,27 @@ public class HazelVM {
                         ex = e;
                     }
                     var handled = false;
-                    for(var block : frame.method.exceptionTable()){
-                        if(block.beginIp() <= ip && ip < block.endIp()){
-                            var ptr = fiber.vm().heap().allocateAndWrite(t);
-                            if(ptr == Value.NULL_PTR_VALUE){
-                                throw new HeapOverflowError(fiber, "Heap overflow occured while handling exception " + t);
+                    while(!handled){
+                        for(var block : frame.method.exceptionTable()){
+                            if(block.beginIp() <= ip && ip < block.endIp()){
+                                var ptr = fiber.vm().heap().allocateAndWrite(t);
+                                if(ptr == Value.NULL_PTR_VALUE){
+                                    throw new HeapOverflowError(fiber, "Heap overflow occured while handling exception " + t);
+                                }
+                                fiber.stack[frame.bp + block.exceptionLocalIndex()] = ptr;
+                                frame.ip = block.catchIp();
+                                ip = Fiber.RETURN_SIGNAL;
+                                handled = true;
                             }
-                            fiber.stack[bp + block.exceptionLocalIndex()] = ptr;
-                            ip = block.endIp();
-                            handled = true;
+                        }
+
+                        if(!handled && fiber.callStackDepth() > 1){
+                            fiber.popFrame();
+                            frame = fiber.currentFrame();
+                            ip = frame.ip;
+                        }else{
+                            // Handled or there are no more stack frames to unwind
+                            break;
                         }
                     }
                     if(!handled){

@@ -172,6 +172,27 @@ public class ChipmunkDisassembler {
 		byte[] codeSegment = method.getCode();
 		builder.append(disassemble(codeSegment, method.getConstantPool(), false, padding + INDENTATION));
 		builder.append("\n");
+
+		var exTable = method.getExceptionTable();
+		if(exTable != null && exTable.length > 0){
+			builder.append(padding);
+			builder.append("Exception Handlers:\n");
+			padding = padding + INDENTATION;
+			for(int i = 0; i < exTable.length; i++){
+				var handler = exTable[i];
+				builder.append(padding)
+						.append(i).append(": Local=")
+						.append(handler.exceptionLocalIndex)
+						.append(", Begin IP=")
+						.append(handler.startIndex)
+						.append(", End IP=")
+						.append(handler.endIndex)
+						.append(", Catch IP=")
+						.append(handler.catchIndex)
+						.append("\n");
+			}
+			builder.append("\n");
+		}
 	}
 	
 	public static String disassemble(byte[] codeSegment){

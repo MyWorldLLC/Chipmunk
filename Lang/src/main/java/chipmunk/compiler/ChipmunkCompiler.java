@@ -45,7 +45,6 @@ public class ChipmunkCompiler {
 	}
 
 	protected Map<Pass, List<AstVisitor>> passes;
-	protected ModuleLoader moduleLoader;
 
 	protected final AstImportResolver astResolver;
 	protected final BinaryImportResolver binaryResolver;
@@ -196,6 +195,15 @@ public class ChipmunkCompiler {
 		module.addChild(method);
 
 		return compile(module)[0];
+	}
+
+	public static BinaryModule[] compileAll(ChipmunkSource... sources) throws CompileChipmunk {
+		var compilation = new Compilation();
+		for (var source : sources) {
+			compilation.addSource(source);
+		}
+		var compiler = new ChipmunkCompiler();
+		return compiler.compile(compilation);
 	}
 
 	public static String importedModuleName(String moduleName){

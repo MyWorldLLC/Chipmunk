@@ -20,22 +20,11 @@
 
 package chipmunk
 
-import chipmunk.compiler.ChipmunkCompiler
-import chipmunk.compiler.ChipmunkDisassembler
-import chipmunk.compiler.ChipmunkSource
-import chipmunk.compiler.Compilation
-import chipmunk.modules.TestModule
-import chipmunk.modules.imports.JvmImportModule
-import chipmunk.runtime.UnimplementedMethodException
-import chipmunk.vm.ChipmunkScript
-import chipmunk.vm.ChipmunkVM
-import chipmunk.vm.ModuleLoader
+
 import chipmunk.vm.Uncatchable
-import chipmunk.vm.hazel.EntryPoint
 import chipmunk.vm.hazel.TypeError
 import chipmunk.vm.hazel.Value
 import spock.lang.Ignore
-import spock.lang.Specification
 
 class StaticAccess {
 
@@ -43,65 +32,7 @@ class StaticAccess {
 
 }
 
-class LanguageSpecification extends Specification {
-	
-	ChipmunkVM vm = new ChipmunkVM()
-	ChipmunkCompiler compiler = new ChipmunkCompiler()
-	
-	def compileAndRun(String scriptName, boolean disassembleOnException = true){
-		return compileAndRunWithArgs(scriptName, null, disassembleOnException)
-	}
-
-	def compileAndRunWithArgs(String scriptName, List args = null, boolean disassembleOnException = true){
-		ModuleLoader loader = vm.rootLoader()
-
-		loader.registerNativeFactory(JvmImportModule.IMPORT_MODULE_NAME, { new JvmImportModule()})
-		loader.registerNativeFactory(TestModule.TEST_MODULE_NAME, { new TestModule() })
-
-		compiler.setModuleLoader(loader)
-
-		Compilation compilation = new Compilation()
-		compilation.getSources().add(new ChipmunkSource(getClass().getResourceAsStream(scriptName), scriptName))
-
-		// TODO - native modules registration
-		var modules = compiler.compile(compilation)
-		def script = vm.compileScript(modules)
-		script.setEntryPoint(new EntryPoint("test", "main"))
-
-		def argArray = args != null ? args.toArray() : null
-
-		if(!disassembleOnException){
-			return runToCompletion(script, argArray)
-		}else{
-			try{
-				//throw new Exception()
-				return runToCompletion(script, argArray)
-			}catch(Throwable e){
-
-				for(def binaryModule : modules){
-					println(ChipmunkDisassembler.disassemble(binaryModule))
-				}
-
-				def sw = new StringWriter()
-				e.printStackTrace(new PrintWriter(sw))
-				println(sw.toString())
-
-				throw e
-			}
-		}
-	}
-
-	def runToCompletion(ChipmunkScript script, Object[] argArray){
-		def result
-		while(script.getStatus() != ChipmunkScript.Status.EXITED){
-			if(argArray == null) {
-				result = script.run().orElse(null)
-			}else{
-				result = script.run(argArray).orElse(null)
-			}
-		}
-		return result
-	}
+class LanguageSpecification extends ChipmunkSpecification {
 
 	def "Run ShorthandMethods.chp"(){
 		when:
