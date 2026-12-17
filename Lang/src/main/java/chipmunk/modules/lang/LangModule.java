@@ -94,6 +94,14 @@ public class LangModule implements NativeModule {
         };
     }
 
+    @AllowChipmunkLinkage
+    public boolean isNaN(Object o){
+        if( o instanceof Double d){
+            return !Value.isNumber(d);
+        }
+        return false;
+    }
+
     @Override
     public String getName(){
         return MODULE_NAME;
