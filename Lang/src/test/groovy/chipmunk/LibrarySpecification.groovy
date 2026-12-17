@@ -46,4 +46,12 @@ class LibrarySpecification extends ChipmunkSpecification {
         result == 1
     }
 
+    def "Run MathTests.chp"(){
+        when:
+        def result = compileAndRun("MathTests.chp", true)
+
+        then:
+        result == 1
+    }
+
 }
